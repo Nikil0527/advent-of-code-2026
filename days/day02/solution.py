@@ -4,6 +4,7 @@ def part1(program):
     colors = "roygbv"
     current = 0
     total = 0
+    
     for c in program:
         target = colors.index(c)
         total += (target - current) % 6 or 6
@@ -15,6 +16,7 @@ def part2(program):
     counts = {c: program.count(c) for c in colors}
     current = 0
     total = 0
+
     for _ in program:
         nxt = max((c for c in colors if counts[c]),
                   key=lambda c: (colors.index(c) - current) % 6 or 6)
